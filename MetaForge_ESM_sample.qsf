@@ -1,0 +1,603 @@
+{
+ "SurveyEntry": {
+  "SurveyID": "SV_MetaForgeSample",
+  "SurveyName": "MetaForge ESM sample survey",
+  "SurveyDescription": null,
+  "SurveyOwnerID": null,
+  "SurveyBrandID": null,
+  "DivisionID": null,
+  "SurveyLanguage": "EN",
+  "SurveyActiveResponseSet": null,
+  "SurveyStatus": "Inactive",
+  "SurveyStartDate": "0000-00-00 00:00:00",
+  "SurveyExpirationDate": "0000-00-00 00:00:00",
+  "SurveyCreationDate": "0000-00-00 00:00:00",
+  "CreatorID": null,
+  "LastModified": "0000-00-00 00:00:00",
+  "LastAccessed": "0000-00-00 00:00:00",
+  "LastActivated": "0000-00-00 00:00:00",
+  "Deleted": null
+ },
+ "SurveyElements": [
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "BL",
+   "PrimaryAttribute": "Survey Blocks",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": [
+    {
+     "Type": "Default",
+     "Description": "Default Question Block",
+     "ID": "BL_5apUlIws6hLa96u",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID1"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID2"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID3"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID4"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID5"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID6"
+      }
+     ]
+    },
+    {
+     "Type": "Trash",
+     "Description": "Trash / Unused Questions",
+     "ID": "BL_cC6LMBt2MkOfLV4"
+    }
+   ]
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "FL",
+   "PrimaryAttribute": "Survey Flow",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "Flow": [
+     {
+      "Type": "EmbeddedData",
+      "FlowID": "FL_90",
+      "EmbeddedData": [
+       {
+        "Description": "participant",
+        "Type": "Recipient",
+        "Field": "participant",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "studyConfigId",
+        "Type": "Recipient",
+        "Field": "studyConfigId",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "sessionNumber",
+        "Type": "Recipient",
+        "Field": "sessionNumber",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "promptIndex",
+        "Type": "Recipient",
+        "Field": "promptIndex",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "studyDay",
+        "Type": "Recipient",
+        "Field": "studyDay",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "scheduledTime",
+        "Type": "Recipient",
+        "Field": "scheduledTime",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "notificationTime",
+        "Type": "Recipient",
+        "Field": "notificationTime",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "openedTime",
+        "Type": "Recipient",
+        "Field": "openedTime",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "latencySeconds",
+        "Type": "Recipient",
+        "Field": "latencySeconds",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "timezone",
+        "Type": "Recipient",
+        "Field": "timezone",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "promptsCompletedSoFar",
+        "Type": "Recipient",
+        "Field": "promptsCompletedSoFar",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "promptsMissedSoFar",
+        "Type": "Recipient",
+        "Field": "promptsMissedSoFar",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "promptsScheduledTotal",
+        "Type": "Recipient",
+        "Field": "promptsScheduledTotal",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "platform",
+        "Type": "Recipient",
+        "Field": "platform",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       },
+       {
+        "Description": "appVersion",
+        "Type": "Recipient",
+        "Field": "appVersion",
+        "VariableType": "String",
+        "DataVisibility": [],
+        "AnalyzeText": false
+       }
+      ]
+     },
+     {
+      "ID": "BL_5apUlIws6hLa96u",
+      "Type": "Block",
+      "FlowID": "FL_2"
+     },
+     {
+      "Type": "EndSurvey",
+      "FlowID": "FL_91",
+      "EndingType": "Advanced",
+      "Options": {
+       "Advanced": "true",
+       "SurveyTermination": "Redirect",
+       "EOSRedirectURL": "https://complete.metaforge-esm.invalid/?rid=${e://Field/ResponseID}"
+      }
+     }
+    ],
+    "Properties": {
+     "Count": 91
+    },
+    "FlowID": "FL_1",
+    "Type": "Root"
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "PROJ",
+   "PrimaryAttribute": "CORE",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": "1.1.0",
+   "Payload": {
+    "ProjectCategory": "CORE",
+    "SchemaVersion": "1.1.0"
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "QC",
+   "PrimaryAttribute": "Survey Question Count",
+   "SecondaryAttribute": "6",
+   "TertiaryAttribute": null,
+   "Payload": null
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "RS",
+   "PrimaryAttribute": "RS_sample",
+   "SecondaryAttribute": "Default Response Set",
+   "TertiaryAttribute": null,
+   "Payload": null
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SCO",
+   "PrimaryAttribute": "Scoring",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "ScoringCategories": [],
+    "ScoringCategoryGroups": [],
+    "ScoringSummaryCategory": null,
+    "ScoringSummaryAfterQuestions": 0,
+    "ScoringSummaryAfterSurvey": 0,
+    "DefaultScoringCategory": null,
+    "AutoScoringCategory": null
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SO",
+   "PrimaryAttribute": "Survey Options",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "BackButton": "false",
+    "SaveAndContinue": "true",
+    "SurveyProtection": "PublicSurvey",
+    "BallotBoxStuffingPrevention": "false",
+    "NoIndex": "Yes",
+    "SecureResponseFiles": "true",
+    "SurveyExpiration": "None",
+    "SurveyTermination": "DefaultMessage",
+    "Header": "",
+    "Footer": "",
+    "ProgressBarDisplay": "None",
+    "PartialData": "+1 week",
+    "ValidationMessage": "",
+    "PreviousButton": "",
+    "NextButton": "",
+    "SurveyTitle": "MetaForge ESM sample survey",
+    "NewScoring": 1
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID1",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Right now, how <b>happy</b> do you feel?",
+    "DataExportTag": "happy",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "SubSelector": "TX",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "Choices": {
+     "1": {
+      "Display": "1<br>Not at all"
+     },
+     "2": {
+      "Display": "2"
+     },
+     "3": {
+      "Display": "3"
+     },
+     "4": {
+      "Display": "4"
+     },
+     "5": {
+      "Display": "5"
+     },
+     "6": {
+      "Display": "6"
+     },
+     "7": {
+      "Display": "7<br>Extremely"
+     }
+    },
+    "ChoiceOrder": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID1"
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID2",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Right now, how <b>stressed</b> do you feel?",
+    "DataExportTag": "stressed",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "SubSelector": "TX",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "Choices": {
+     "1": {
+      "Display": "1<br>Not at all"
+     },
+     "2": {
+      "Display": "2"
+     },
+     "3": {
+      "Display": "3"
+     },
+     "4": {
+      "Display": "4"
+     },
+     "5": {
+      "Display": "5"
+     },
+     "6": {
+      "Display": "6"
+     },
+     "7": {
+      "Display": "7<br>Extremely"
+     }
+    },
+    "ChoiceOrder": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID2"
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID3",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Right now, how <b>tired</b> do you feel?",
+    "DataExportTag": "tired",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "SubSelector": "TX",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "Choices": {
+     "1": {
+      "Display": "1<br>Not at all"
+     },
+     "2": {
+      "Display": "2"
+     },
+     "3": {
+      "Display": "3"
+     },
+     "4": {
+      "Display": "4"
+     },
+     "5": {
+      "Display": "5"
+     },
+     "6": {
+      "Display": "6"
+     },
+     "7": {
+      "Display": "7<br>Extremely"
+     }
+    },
+    "ChoiceOrder": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID3"
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID4",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "What were you doing just before this notification?",
+    "DataExportTag": "activity",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "SubSelector": "TX",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "Choices": {
+     "1": {
+      "Display": "Working or studying"
+     },
+     "2": {
+      "Display": "Socialising"
+     },
+     "3": {
+      "Display": "Eating or drinking"
+     },
+     "4": {
+      "Display": "Travelling"
+     },
+     "5": {
+      "Display": "Relaxing or a hobby"
+     },
+     "6": {
+      "Display": "Exercising"
+     },
+     "7": {
+      "Display": "Chores or errands"
+     },
+     "8": {
+      "Display": "Something else"
+     }
+    },
+    "ChoiceOrder": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID4"
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID5",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Who are you with right now? (Choose all that apply)",
+    "DataExportTag": "company",
+    "QuestionType": "MC",
+    "Selector": "MAVR",
+    "SubSelector": "TX",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "Choices": {
+     "1": {
+      "Display": "Nobody, I'm alone"
+     },
+     "2": {
+      "Display": "Partner"
+     },
+     "3": {
+      "Display": "Family"
+     },
+     "4": {
+      "Display": "Friends"
+     },
+     "5": {
+      "Display": "Colleagues or classmates"
+     },
+     "6": {
+      "Display": "Other people"
+     }
+    },
+    "ChoiceOrder": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID5"
+   }
+  },
+  {
+   "SurveyID": "SV_MetaForgeSample",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID6",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Anything else about this moment you'd like to add? (optional)",
+    "DataExportTag": "note",
+    "QuestionType": "TE",
+    "Selector": "ML",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID6"
+   }
+  }
+ ]
+}

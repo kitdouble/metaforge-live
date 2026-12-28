@@ -1,0 +1,57 @@
+MetaForge Live: Proprietary License
+Copyright (c) 2026 Kit Double. All rights reserved.
+
+This is not an open source license.
+
+1. DEFINITIONS
+   "Software" means everything in this repository, including source code,
+   designs, images, documentation and website files, except the third-party
+   material described in section 5. "Owner" means Kit Double.
+
+2. NO PERMISSION WITHOUT WRITTEN CONSENT
+   Unless the Owner has given you prior written permission, you may not:
+   a. copy, fork, clone, mirror or download the Software, other than as
+      section 4 allows;
+   b. modify it, translate it or make derivative works from it;
+   c. build, run, distribute, publish, sublicense, sell or host it, or submit
+      it or anything derived from it to an app store;
+   d. use it, in whole or part, to build another product or service; or
+   e. use the MetaForge or MetaForge Live names, logo or app icon, except to
+      refer accurately to the app.
+
+3. WHAT RESEARCHERS MAY DO
+   a. Anyone may use the published app, as obtained from an official app
+      store, under that store's terms.
+   b. You may copy, edit and use the sample survey file
+      (MetaForge_ESM_sample.qsf) in your own research, including commercial
+      research, without asking.
+   c. You may quote the documentation, and reproduce screenshots of the app, in
+      ethics applications, participant materials, teaching and publications,
+      with attribution to MetaForge Live.
+
+4. PLATFORM TERMS AND STATUTORY RIGHTS
+   Nothing here limits rights you have under applicable law that cannot be
+   excluded. If this repository is publicly visible on GitHub, GitHub's Terms
+   of Service let other GitHub users view it and fork it within GitHub. That
+   gives no right to use, modify, build or distribute the Software in any other
+   way.
+
+5. THIRD-PARTY MATERIAL
+   Third-party components, such as the Gradle Wrapper (Apache License 2.0),
+   stay under their own licenses. Third-party names and trademarks belong to
+   their owners.
+
+6. CONTRIBUTIONS AND FEEDBACK
+   The Owner may use suggestions and bug reports freely, without payment or
+   obligation. Please do not send code unless agreed in writing first.
+
+7. NO WARRANTY
+   To the extent the law allows, the Software is provided "as is", without
+   warranty of any kind, and the Owner is not liable for any claim, damages or
+   other liability arising from it or its use.
+
+8. TERMINATION
+   Any permission ends automatically if you breach these terms. You must then
+   delete all copies you hold.
+
+To ask for permission: support@metaforge.live

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Researcher guide: MetaForge Live</title>
+<meta name="description" content="Set up, test and share an experience sampling study with MetaForge Live: survey setup, schedules, participant IDs, data fields and ethics notes.">
+<meta property="og:title" content="Researcher guide: MetaForge Live">
+<meta property="og:description" content="Set up, test and share an experience sampling study with MetaForge Live: survey setup, schedules, participant IDs, data fields and ethics notes.">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M19 0 37 7.8 19 15.4 1 7.8Z"/><path d="M0 9.6 18.2 17.4V40L0 31.200Z"/><path d="M38 9.6 19.800 17.4V40L38 31.200Z"/></svg>MetaForge Live</a>
+<nav aria-label="Main"><a href="guide.html" aria-current=page>Researcher guide</a><a href="index.html#releases">Releases</a><a href="support.html">Support</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="page">
+<div class="title"><h1>Researcher guide</h1><p>How to run an experience sampling study with MetaForge Live and a survey you build in Qualtrics® software. You need your own survey account and an iPhone. There is no MetaForge account or server involved.</p></div>
+<div class="guide"><nav class="toc" aria-label="Guide sections"><a href="#how-it-works">How it works</a><a href="#quick-start-with-the-sample-survey">Quick start with the sample survey</a><a href="#setting-up-your-own-survey">Setting up your own survey</a><a href="#creating-the-study-in-the-app">Creating the study in the app</a><a href="#test-run">Test run</a><a href="#sharing-the-study-with-participants">Sharing the study with participants</a><a href="#what-participants-see">What participants see</a><a href="#your-data">Your data</a><a href="#changing-a-study-after-sharing">Changing a study after sharing</a><a href="#privacy-and-ethics-notes">Privacy and ethics notes</a><a href="#troubleshooting">Troubleshooting</a></nav><article class="prose">
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li>You create the study in the app's researcher mode: survey link, schedule, how participant IDs work, and a short description.</li>
+<li>The app turns those settings into a <strong>study code</strong>, shown as a QR code, a link and a text code. Participants scan or tap it to join.</li>
+<li>On each participant's phone the app schedules the notifications, opens your survey when one arrives, and adds details to the survey link (participant ID, which prompt it is, when it was scheduled, and so on). Qualtrics saves these with the response.</li>
+<li>When the survey ends, Qualtrics redirects to an address the app recognises, so the app knows the prompt is done and records the Qualtrics ResponseID.</li>
+<li>Responses go only to your Qualtrics account. The app's own record of prompts stays on the participant's phone unless they choose to send it to you.</li>
+</ul>
+<h2 id="quick-start-with-the-sample-survey">Quick start with the sample survey</h2>
+<p>The quickest way to try everything is the sample survey, <a href="MetaForge_ESM_sample.qsf" download><code>MetaForge_ESM_sample.qsf</code></a>. It has six short questions (happy, stressed, tired, current activity, company, an optional note) and is already set up for the app.</p>
+<ol type="1">
+<li>In Qualtrics: <strong>Create a new project</strong>, <strong>Survey</strong>, <strong>Import a QSF file</strong>, and choose <code>MetaForge_ESM_sample.qsf</code>.</li>
+<li>Click <strong>Publish</strong>.</li>
+<li><strong>Distributions</strong>, <strong>Anonymous link</strong>: copy the link.</li>
+<li>In the app, continue from <a href="#creating-the-study-in-the-app">Creating the study</a> with that link.</li>
+</ol>
+<p>You can edit the questions freely. Leave the survey flow's Embedded Data element and End of Survey element in place, and Publish after every change.</p>
+<h2 id="setting-up-your-own-survey">Setting up your own survey</h2>
+<p>The app's <strong>Qualtrics Setup Checklist</strong> screen has these steps with copy buttons.</p>
+<ol type="1">
+<li><p><strong>Embedded data.</strong> In <strong>Survey flow</strong>, add an <strong>Embedded Data</strong> element and move it to the very top. Add these fields and leave their values blank:</p>
+<div class="code"><pre><code>participant
+studyConfigId
+sessionNumber
+promptIndex
+studyDay
+scheduledTime
+notificationTime
+openedTime
+latencySeconds
+timezone
+promptsCompletedSoFar
+promptsMissedSoFar
+promptsScheduledTotal
+platform
+appVersion</code></pre><button type="button">Copy</button></div>
+<p>Qualtrics only saves link values for fields declared here. Anything not declared is dropped without warning.</p></li>
+<li><p><strong>Allow repeat responses.</strong> In <strong>Survey options</strong>, <strong>Security</strong>, make sure <strong>Prevent multiple submissions</strong> is off. Each participant takes the survey many times, and this setting would block them after the first. (Older Qualtrics guides call it "Prevent ballot box stuffing".)</p></li>
+<li><p><strong>Redirect at the end</strong> (recommended). In <strong>Survey flow</strong>, add an <strong>End of Survey</strong> element as the last element. Click <strong>Customize</strong>, tick <strong>Override Survey Options</strong>, choose <strong>Redirect to a full URL</strong>, and paste:</p>
+<div class="code"><pre><code>https://complete.metaforge-esm.invalid/?rid=${e://Field/ResponseID}</code></pre><button type="button">Copy</button></div>
+<p>This address does not exist on the internet, on purpose: the app catches it before it loads and reads the ResponseID from it. If someone opens the survey in a normal browser, the redirect shows an error page after they have finished, and their response is still saved.</p>
+<p>If you skip this step, choose <strong>Detect the end page</strong> in the app (<a href="#creating-the-study-in-the-app">Creating the study</a>). That works with Qualtrics' default end message, but the app can't record ResponseIDs and may not recognise a custom end message.</p></li>
+<li><p><strong>Publish.</strong> Edits stay as a draft until you Publish, and participants keep getting the old version until then. This is the most common reason a test run "fails".</p></li>
+<li><p><strong>Anonymous link.</strong> Use <strong>Distributions</strong>, <strong>Anonymous link</strong>. Personal links and panels don't work with the app.</p></li>
+<li><p><strong>Expiry.</strong> In <strong>Survey options</strong>, make sure the survey doesn't close before the study ends.</p></li>
+</ol>
+<h2 id="creating-the-study-in-the-app">Creating the study in the app</h2>
+<ol type="1">
+<li>Install <strong>MetaForge Live</strong> from the <a href="https://apps.apple.com/us/app/metaforge-live/id6758686932">App Store</a>.</li>
+<li>Tap <strong>Researchers: set up a study</strong> (on the first screen, or in the dashboard menu if you are also in a study).</li>
+<li>Sign in with Apple or GitHub. This only keeps your study setups separate from anyone else who uses the phone. Setups are stored on that phone and backed up to your own iCloud (if the phone is signed in to iCloud), so they come back after a reinstall and appear on your other devices. Nothing is sent to MetaForge.</li>
+<li>Tap <strong>New Study</strong> and fill in:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Study title</td>
+<td>Shown to participants and in notifications.</td>
+</tr>
+<tr class="even">
+<td>Survey link</td>
+<td>The anonymous link from <a href="#setting-up-your-own-survey">setup step 5</a>. Must start with <code>https://</code>.</td>
+</tr>
+<tr class="odd">
+<td>Contact email</td>
+<td>Shown to participants and used by the dashboard's Contact button.</td>
+</tr>
+<tr class="even">
+<td>Researcher or lab name</td>
+<td>Optional, shown when joining.</td>
+</tr>
+<tr class="odd">
+<td>Study information</td>
+<td>Shown before joining. Keep it short (it is carried in the QR code); link to a full information sheet if you need one.</td>
+</tr>
+<tr class="even">
+<td>Participants start surveys themselves</td>
+<td>Event-contingent design: no scheduled notifications; participants open a survey from the app whenever the event you study happens.</td>
+</tr>
+<tr class="odd">
+<td>Prompts start</td>
+<td><strong>Immediately</strong> (later the same day), <strong>Next day</strong>, <strong>Day of the week</strong> (the next such day after joining, e.g. everyone starts on a Monday) or <strong>On a date</strong> (people who join after it start straight away). The study then runs for the number of days you set.</td>
+</tr>
+<tr class="even">
+<td>Timing</td>
+<td><strong>Random</strong>: random times at least the chosen gap apart. <strong>Evenly spaced</strong>: spread evenly through the active hours.</td>
+</tr>
+<tr class="odd">
+<td>A day / From / Until</td>
+<td>Number of prompts and the daily window, in each participant's local time.</td>
+</tr>
+<tr class="even">
+<td>For N days</td>
+<td>Study length, counted from the first prompt day.</td>
+</tr>
+<tr class="odd">
+<td>Each prompt open N min</td>
+<td>How long each survey stays available after its notification. After that the prompt counts as missed.</td>
+</tr>
+<tr class="even">
+<td>Show when the next prompt is due</td>
+<td>The dashboard shows the time of the next notification.</td>
+</tr>
+<tr class="odd">
+<td>Participants can see and move prompts</td>
+<td>Participants can view every upcoming prompt and move one to a time that suits them.</td>
+</tr>
+<tr class="even">
+<td>First survey straight after joining</td>
+<td>Makes a survey available straight after joining (a practice run or baseline).</td>
+</tr>
+<tr class="odd">
+<td>One completed survey a day</td>
+<td>For daily diaries: after one survey is done, the rest of that day's prompts are cancelled.</td>
+</tr>
+<tr class="even">
+<td>Completion goal</td>
+<td>The study ends early for a participant once they have completed this many surveys.</td>
+</tr>
+<tr class="odd">
+<td>Participant IDs</td>
+<td><strong>App makes one</strong> (like <code>q_7hk2m9xq4p</code>), or <strong>Participant enters one</strong>, with an optional label, a pattern it must match and a confirmation box. For Prolific IDs use the pattern <code>[0-9a-f]{24}</code>. An ID in the join link is used instead of either (see <a href="#sharing-the-study-with-participants">Sharing the study</a>).</td>
+</tr>
+<tr class="even">
+<td>Completion</td>
+<td><strong>Qualtrics redirect</strong> (<a href="#setting-up-your-own-survey">setup step 3</a>) or <strong>Detect the end page</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every setting has an ⓘ button with a short explanation. The <strong>Check</strong> section at the bottom updates as you type. Red items block sharing (for example, more prompts than fit in the active hours); orange items are worth a look but don't block it.</p>
+<h2 id="test-run">Test run</h2>
+<p>Open your study and tap <strong>Test Run</strong>. The app opens your survey as a test participant (an ID starting <code>test_</code>), with every link field filled in. Finish the survey and the app tells you what happened:</p>
+<ul>
+<li><strong>Redirected with ResponseID R_…</strong>: everything works.</li>
+<li><strong>Saw the end page, no redirect</strong>: the survey counts, but <a href="#setting-up-your-own-survey">setup step 3</a> isn't set up or the survey wasn't published since.</li>
+</ul>
+<p>Then tap <strong>Open Again</strong>. If Qualtrics says you have already taken the survey, turn off Prevent multiple submissions in <strong>Survey options</strong>, <strong>Security</strong> (<a href="#setting-up-your-own-survey">setup step 2</a>).</p>
+<p><strong>Send a Test Notification in 30 s</strong> shows what a prompt notification looks like. It is not part of any study on the phone.</p>
+<p>Test responses are saved in Qualtrics. Filter out <code>participant</code> values starting with <code>test_</code> when you analyse.</p>
+<h2 id="sharing-the-study-with-participants">Sharing the study with participants</h2>
+<p>Tap <strong>Share with Participants</strong>:</p>
+<ul>
+<li><strong>QR code</strong>: participants scan it with the iPhone Camera app (the app opens if installed) or with <strong>Scan QR Code</strong> inside the app. Show it on a slide, a screen or paper.</li>
+<li><strong>Join link</strong>: send it by email or message; participants tap it on their iPhone.</li>
+<li><strong>Text code</strong>: for anywhere a link can't be tapped. Participants paste it on the app's enrollment screen.</li>
+<li><strong>PDF handout</strong>: one page with the title, description, QR code, joining steps, your contact and the text code.</li>
+</ul>
+<h3 id="links-with-a-participant-id">Links with a participant ID</h3>
+<p>If you already have an ID for each participant, put it in their join link. The app takes the ID from the link, shows it to the participant and sends it to Qualtrics as <code>participant</code>. Nobody has to type it, and it works whichever <strong>Who makes the ID</strong> setting you chose.</p>
+<p>Under <strong>Links with a participant ID</strong> on the Share screen you can:</p>
+<ul>
+<li><strong>Type an ID</strong> to share or copy the link for that one person.</li>
+<li><strong>Copy link template</strong> for many people. It ends in <code>&amp;participant=PARTICIPANT_ID</code>; replace <code>PARTICIPANT_ID</code> with each person's ID, for example with a mail merge. If an ID contains spaces or symbols such as <code>&amp;</code> or <code>#</code>, URL-encode it.</li>
+</ul>
+<p>If the study has an ID pattern and the ID in the link doesn't match it, the participant is asked to correct it. If <code>PARTICIPANT_ID</code> was never replaced, the app ignores it and makes or asks for an ID as usual.</p>
+<p>Join links start with <code>metaforgeesm://</code>, so they only open on a phone with MetaForge Live installed, and some email apps don't make them tappable. Test one the way you plan to send it.</p>
+<h3 id="who-can-join">Who can join</h3>
+<p>All four ways of sharing carry the same settings. Anyone with the code can join, so share it the way you would share the survey link itself.</p>
+<h2 id="what-participants-see">What participants see</h2>
+<ol type="1">
+<li>They install MetaForge Live and agree to the app's general consent screen.</li>
+<li>They scan, tap or paste your study code and see the title, your description, the schedule and your contact.</li>
+<li>They get or enter their participant ID, or confirm the one from their link, then allow notifications.</li>
+<li>Each notification opens the survey inside the app. The dashboard shows progress, the next notification and a Contact button.</li>
+<li>From the dashboard menu they can <strong>Send Log to Researcher</strong> (a CSV of every prompt) or <strong>Leave Study</strong>.</li>
+</ol>
+<p>A phone can be in one study at a time.</p>
+<h2 id="your-data">Your data</h2>
+<p>Export responses from Qualtrics as usual. Each response carries:</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>participant</code></td>
+<td>The participant ID.</td>
+</tr>
+<tr class="even">
+<td><code>studyConfigId</code></td>
+<td>The study's ID (8 characters). Changes if you edit the study after sharing.</td>
+</tr>
+<tr class="odd">
+<td><code>promptIndex</code></td>
+<td>Which prompt in the schedule this is (1, 2, 3, …). Empty for surveys started by the participant.</td>
+</tr>
+<tr class="even">
+<td><code>scheduledTime</code></td>
+<td>When the notification was scheduled, with the phone's UTC offset (e.g. <code>2026-12-18T09:00:00+11:00</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>openedTime</code></td>
+<td>When the participant opened the survey.</td>
+</tr>
+<tr class="even">
+<td><code>latencySeconds</code></td>
+<td><code>openedTime</code> minus <code>scheduledTime</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>studyDay</code></td>
+<td>Day of the study: 1 is the first day prompts can arrive (0 for a survey taken before then, such as a baseline on joining).</td>
+</tr>
+<tr class="even">
+<td><code>timezone</code></td>
+<td>The phone's time zone, e.g. <code>Australia/Sydney</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>sessionNumber</code></td>
+<td>Completed surveys on this phone so far, plus one.</td>
+</tr>
+<tr class="even">
+<td><code>promptsCompletedSoFar</code> / <code>promptsMissedSoFar</code></td>
+<td>Running counts before this survey.</td>
+</tr>
+<tr class="odd">
+<td><code>promptsScheduledTotal</code></td>
+<td>How many prompts this participant's whole schedule has, numbered the same way as <code>promptIndex</code>.</td>
+</tr>
+<tr class="even">
+<td><code>notificationTime</code></td>
+<td>Same as <code>scheduledTime</code> (kept for compatibility).</td>
+</tr>
+<tr class="odd">
+<td><code>platform</code> / <code>appVersion</code></td>
+<td><code>ios</code> and the app version.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tips:</p>
+<ul>
+<li><strong>Filter on <code>Finished</code> = 1.</strong> Qualtrics keeps abandoned responses and, by default, records them as unfinished a week later.</li>
+<li><strong>Compliance.</strong> Prompts a participant never opened produce no Qualtrics response at all. Gaps in <code>promptIndex</code> show prompts missed between responses, and <code>promptsScheduledTotal</code> minus the last <code>promptIndex</code> shows prompts after the last response (some of those may have been cancelled by the one-a-day option or the completion goal). A participant who never answers has no rows; for a complete record, ask participants to use <strong>Send Log to Researcher</strong>. The log lists every prompt as completed, missed, cancelled or upcoming, with ResponseIDs.</li>
+<li><strong>Several study versions.</strong> Group by <code>studyConfigId</code> if you edited a study after sharing.</li>
+</ul>
+<h2 id="changing-a-study-after-sharing">Changing a study after sharing</h2>
+<p>Settings are fixed once shared: they are inside the code participants already have. If you edit a shared study, it gets a new <code>studyConfigId</code> and a new code to share. Participants who joined with the old code keep the old settings until they leave and rejoin with the new code.</p>
+<p>You can change the Qualtrics survey itself (questions, wording) at any time without a new code. Publish after each change.</p>
+<h2 id="privacy-and-ethics-notes">Privacy and ethics notes</h2>
+<p>For your ethics application:</p>
+<ul>
+<li><strong>Responses</strong> are stored only in your Qualtrics account, under your institution's Qualtrics agreement.</li>
+<li><strong>The study code</strong> contains the study settings, not participant data.</li>
+<li><strong>On the phone</strong> the app stores the participant ID, the schedule and a log of prompts (scheduled, delivered, completed, ResponseID). It is deleted when the participant leaves the study or deletes the app.</li>
+<li><strong>Sent to Qualtrics</strong> with each survey: the fields in <a href="#your-data">Your data</a>. No location, contacts or device identifiers.</li>
+<li><strong>Sent to MetaForge</strong>: nothing, for Qualtrics studies.</li>
+<li><strong>Your researcher sign-in</strong> is checked by Apple or GitHub. The app keeps the account ID and name on the phone, in the Keychain, only to keep your setups separate. If you sign in with GitHub, the app also loads your public GitHub profile picture. Apple doesn't share pictures, so Apple accounts show initials. With either, <strong>Choose photo</strong> in the avatar menu sets your own picture, which stays on that phone.</li>
+<li><strong>Your study setups</strong> (settings only, no participant data) are backed up to your own iCloud account, not to MetaForge.</li>
+<li>The app shows its own general consent screen on first launch. Your study information and your survey's own consent page are where study-specific consent belongs.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Test run says "no redirect"</td>
+<td>Check <a href="#setting-up-your-own-survey">setup step 3</a>, then <strong>Publish</strong>.</td>
+</tr>
+<tr class="even">
+<td>"You have already taken this survey"</td>
+<td>Turn off Prevent multiple submissions in Survey options, Security (<a href="#setting-up-your-own-survey">setup step 2</a>), then Publish.</td>
+</tr>
+<tr class="odd">
+<td>Embedded data columns are empty in the export</td>
+<td>The fields aren't declared in the survey flow, or the Embedded Data element isn't at the top (<a href="#setting-up-your-own-survey">setup step 1</a>).</td>
+</tr>
+<tr class="even">
+<td>Times show a space instead of <code>+</code></td>
+<td>Only in data from app versions before 2.0.</td>
+</tr>
+<tr class="odd">
+<td>Participant sees "This study needs a newer version of the app"</td>
+<td>They need to update MetaForge Live from the App Store.</td>
+</tr>
+<tr class="even">
+<td>QR code won't scan</td>
+<td>Shorten the study information (a shorter code makes a simpler QR code), or send the link or text code instead.</td>
+</tr>
+<tr class="odd">
+<td>Participant gets no notifications</td>
+<td>Notifications are off for the app in iPhone Settings, or Focus mode is hiding them. Ask them to check, then reopen the app.</td>
+</tr>
+<tr class="even">
+<td>Participant changed phone</td>
+<td>They join again on the new phone. If the app made their ID, they get a new one; note both.</td>
+</tr>
+</tbody>
+</table></div>
+</article></div></div>
+</main>
+<footer><div class="wrap"><div>
+<nav aria-label="Footer">
+<a href="https://apps.apple.com/us/app/metaforge-live/id6758686932">App Store</a>
+<a href="guide.html">Researcher guide</a>
+<a href="support.html">Support</a>
+<a href="support.html#report">Report a bug</a>
+<a href="https://metaforge.live/privacy">Privacy policy</a>
+</nav>
+<div class="small soft">
+<p>MetaForge Live is an independent app by Kit Double. It is not affiliated with, endorsed by, sponsored by or authorised by Qualtrics.</p>
+<p>Qualtrics is the trademark or registered trademark of Qualtrics LLC or its affiliates. Apple, App Store, iCloud and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android and Google Play are trademarks of Google LLC. Other names belong to their owners and are used only to describe compatibility.</p>
+<p>© 2026 Kit Double. All rights reserved.</p>
+</div>
+</div></div></footer>
+<script>
+for(const b of document.querySelectorAll('.code button'))b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.textContent.trim());b.textContent='Copied'}catch{b.textContent='Select to copy'}
+  setTimeout(()=>{b.textContent='Copy'},1800)};
+</script>
+</body>
+</html>

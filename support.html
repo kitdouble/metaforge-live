@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support: MetaForge Live</title>
+<meta name="description" content="Help for participants and researchers using MetaForge Live, plus bug reports and feature requests.">
+<meta property="og:title" content="Support: MetaForge Live">
+<meta property="og:description" content="Help for participants and researchers using MetaForge Live, plus bug reports and feature requests.">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M19 0 37 7.8 19 15.4 1 7.8Z"/><path d="M0 9.6 18.2 17.4V40L0 31.200Z"/><path d="M38 9.6 19.800 17.4V40L38 31.200Z"/></svg>MetaForge Live</a>
+<nav aria-label="Main"><a href="guide.html">Researcher guide</a><a href="index.html#releases">Releases</a><a href="support.html" aria-current=page>Support</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="page">
+<div class="title"><h1>Support</h1><p>In a study? For questions about the study itself, contact your researcher: their details are on your dashboard. For problems with the app, look here first.</p></div>
+<div class="faq">
+<div><h3 id="participants">Participants</h3><details><summary>How do I join a study?</summary><div><p>Install the app, agree to the consent screen, then scan the QR code, tap the join link or enter the code from your researcher. You can't join without one of these.</p></div></details>
+<details><summary>I'm not getting notifications</summary><div><p>In iPhone Settings, find MetaForge Live under Notifications and turn on Allow Notifications. Check that a Focus mode isn't hiding them. Then open the app again.</p><p>If your dashboard shows a survey is open, you can take it from there without a notification.</p></div></details>
+<details><summary>I missed a survey</summary><div><p>Each survey stays open for a time your researcher chose. After that it closes and you can wait for the next one.</p></div></details>
+<details><summary>The survey won't load</summary><div><p>Surveys need an internet connection. Check yours, close the survey and open it again. If it still fails, contact your researcher: they run the survey.</p></div></details>
+<details><summary>How do I leave a study?</summary><div><p>On the dashboard, open the menu (•••) and choose Leave Study. This stops all notifications and deletes your enrollment from the phone. It can't be undone.</p><p>To have answers you already gave deleted, ask your researcher.</p></div></details>
+<details><summary>I changed phones</summary><div><p>Join again on the new phone. If the app made your participant ID, you'll get a new one, so tell your researcher both.</p></div></details>
+<details><summary>Who can see my answers?</summary><div><p>Your researcher. Depending on the study, answers go to the researcher's own survey account or to the MetaForge research server. Read the study's own information sheet and the <a href='https://metaforge.live/privacy'>privacy policy</a>.</p></div></details>
+</div>
+<div><h3 id="researchers">Researchers</h3><details><summary>My test run says there was no redirect</summary><div><p>Check the End of Survey redirect in your survey flow, then publish the survey. Unpublished edits are the most common cause. <a href='guide.html#setting-up-your-own-survey'>Survey setup steps</a></p></div></details>
+<details><summary>Participants see “already taken this survey”</summary><div><p>In Survey options, Security, turn off Prevent multiple submissions, then publish.</p></div></details>
+<details><summary>Data columns are empty in my export</summary><div><p>Declare the app's fields in an Embedded Data element at the very top of the survey flow, then publish.</p></div></details>
+<details><summary>Can I change a study after sharing it?</summary><div><p>You can change the survey itself at any time. Changing the schedule or other settings makes a new code, and people who joined earlier keep the old settings until they rejoin.</p></div></details>
+<details><summary>The QR code is hard to scan</summary><div><p>Shorten the study information to make the code simpler, or send the join link or text code instead.</p></div></details>
+<details><summary>How long can a study be?</summary><div><p>An iPhone holds only the next 64 notifications for any app. MetaForge Live refills them whenever it is open, so ask participants in long or intensive studies to open the app every few days, even if they miss surveys.</p></div></details>
+<details><summary>Can Android participants take part?</summary><div><p>Not yet. An Android version is coming to Google Play. For now, participants need an iPhone with iOS 18 or later.</p></div></details>
+<p style="padding-top:16px"><a href="guide.html">Read the full researcher guide</a></p></div>
+</div>
+<section id="report" aria-labelledby="rep-h">
+<div class="head"><h2 id="rep-h">Report a bug or request a feature</h2><p>Fill this in and your email app opens with the report ready to send. Nothing is sent or stored by this page.</p></div>
+<div class="report">
+<form id="form" hidden>
+<fieldset class="field" style="margin-top:0"><legend class="label">Type</legend><div class="seg" style="margin:0">
+<label><input type="radio" name="type" id="type-bug" value="bug" checked><span>Bug</span></label>
+<label><input type="radio" name="type" id="type-feature" value="feature"><span>Feature request</span></label>
+<label><input type="radio" name="type" id="type-question" value="question"><span>Question</span></label></div></fieldset>
+<label class="field"><span class="label">Summary</span><input id="sum" required maxlength="120" autocomplete="off"></label>
+<label class="field"><span class="label" id="what-l">What happened?</span><textarea id="what" required maxlength="1200"></textarea></label>
+<label class="field" id="steps-w"><span class="label">Steps to make it happen again</span><textarea id="steps" maxlength="600"></textarea></label>
+<div class="two">
+<label class="field"><span class="label">I am a</span><select id="role"><option>Researcher</option><option>Participant</option><option>Other</option></select></label>
+<label class="field"><span class="label">App version</span><input id="ver" maxlength="20" placeholder="2.0" autocomplete="off"></label>
+<label class="field"><span class="label">Phone</span><input id="phone" maxlength="60" placeholder="iPhone 16" autocomplete="off"></label>
+<label class="field"><span class="label">iOS version</span><input id="os" maxlength="30" placeholder="18.2" autocomplete="off"></label>
+</div>
+<div class="btns" style="margin-top:28px"><button class="btn" type="submit">Open in email <span aria-hidden="true">→</span></button><button class="btn line" type="button" id="copy">Copy report</button></div>
+<p class="small soft" style="margin-top:12px" role="status" id="msg"></p>
+</form>
+<div class="box">
+<h3>Prefer to write directly?</h3>
+<p style="margin-top:8px"><a href="mailto:support@metaforge.live">support@metaforge.live</a></p>
+<p class="soft">Include your phone model, iOS version and app version. A screenshot helps.</p>
+<p class="soft">Please leave out survey answers, participant names and anything else that identifies a participant.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><div>
+<nav aria-label="Footer">
+<a href="https://apps.apple.com/us/app/metaforge-live/id6758686932">App Store</a>
+<a href="guide.html">Researcher guide</a>
+<a href="support.html">Support</a>
+<a href="support.html#report">Report a bug</a>
+<a href="https://metaforge.live/privacy">Privacy policy</a>
+</nav>
+<div class="small soft">
+<p>MetaForge Live is an independent app by Kit Double. It is not affiliated with, endorsed by, sponsored by or authorised by Qualtrics.</p>
+<p>Qualtrics is the trademark or registered trademark of Qualtrics LLC or its affiliates. Apple, App Store, iCloud and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android and Google Play are trademarks of Google LLC. Other names belong to their owners and are used only to describe compatibility.</p>
+<p>© 2026 Kit Double. All rights reserved.</p>
+</div>
+</div></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),TO='support@metaforge.live',names={bug:'Bug',feature:'Feature request',question:'Question'};
+const type=()=>document.querySelector('[name=type]:checked').value;
+const sync=()=>{const t=type();$('what-l').textContent=t==='bug'?'What happened?':t==='feature'?'What would you like, and what would it help you do?':'Your question';$('steps-w').hidden=t!=='bug'};
+const report=()=>{
+  const t=type(),v=id=>$(id).value.trim(),L=[v('what')];
+  if(t==='bug'&&v('steps'))L.push('','Steps:',v('steps'));
+  L.push('','Role: '+v('role'),'App version: '+(v('ver')||'not given'),'Phone: '+(v('phone')||'not given'),'iOS version: '+(v('os')||'not given'));
+  return{subject:`[${names[t]}] ${v('sum')}`,body:L.join('\n')};
+};
+const q=new URLSearchParams(location.search).get('type');
+if(q in names)$('type-'+q).checked=true;
+for(const r of document.getElementsByName('type'))r.onchange=sync;
+$('form').onsubmit=e=>{e.preventDefault();const r=report();
+  location.href=`mailto:${TO}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body.replace(/\n/g,'\r\n'))}`;
+  $('msg').textContent=`If no email window opened, use Copy report and send it to ${TO}.`};
+$('copy').onclick=async()=>{if(!$('form').reportValidity())return;const r=report();
+  try{await navigator.clipboard.writeText(r.subject+'\n\n'+r.body);$('msg').textContent=`Copied. Paste it into an email to ${TO}.`}
+  catch{$('msg').textContent=`Copying isn't available here. Write to ${TO}.`}};
+$('form').hidden=false;sync();
+if(location.hash==='#report')$('report').scrollIntoView();
+}
+</script>
+</body>
+</html>

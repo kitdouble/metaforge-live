@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetaForge Live: experience sampling app for researchers</title>
+<meta name="description" content="Free iPhone app for experience sampling and EMA studies. Set up a schedule, share a QR code, and prompt participants to take your survey.">
+<meta property="og:title" content="MetaForge Live: experience sampling app for researchers">
+<meta property="og:description" content="Free iPhone app for experience sampling and EMA studies. Set up a schedule, share a QR code, and prompt participants to take your survey.">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M19 0 37 7.8 19 15.4 1 7.8Z"/><path d="M0 9.6 18.2 17.4V40L0 31.200Z"/><path d="M38 9.6 19.800 17.4V40L38 31.200Z"/></svg>MetaForge Live</a>
+<nav aria-label="Main"><a href="guide.html">Researcher guide</a><a href="index.html#releases">Releases</a><a href="support.html">Support</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="hero"><div class="grid">
+<div>
+<h1>Experience sampling, set up from your phone</h1>
+<p class="lead">MetaForge Live sends participants survey prompts through the day and opens your survey each time. It is designed for use with surveys you build in Qualtrics® software, and your responses stay in your own account.</p>
+<div class="btns">
+<a class="btn" href="https://apps.apple.com/us/app/metaforge-live/id6758686932">Get it on the App Store <span aria-hidden="true">→</span></a>
+<span class="btn wait">Google Play: coming soon</span>
+</div>
+<dl>
+<div><dt>Price</dt><dd>Free</dd></div>
+<div><dt>Requires</dt><dd>iOS 18 or later</dd></div>
+<div><dt>Version</dt><dd>2.0</dd></div>
+</dl>
+<p class="small soft" style="margin-top:14px">You need your own licence for the survey software. MetaForge Live doesn't include one.</p>
+</div>
+<picture><source srcset="img/dashboard-dark.webp" media="(prefers-color-scheme:dark)"><img class="shot" src="img/dashboard.webp" width="760" height="1255" alt="The participant dashboard: survey open, session 22, closes in 26 minutes, with 21 of 60 surveys completed and the next prompt today at 10:40."></picture>
+</div></div>
+
+<section aria-labelledby="plan-h">
+<div class="head"><h2 id="plan-h">See the schedule before you commit to it</h2>
+<p>Change the settings to see what one participant would receive between 09:00 and 21:00. Each phone draws its own times, in the participant's local time zone.</p></div>
+<div class="plan">
+<div>
+<div class="seg" role="radiogroup" aria-label="Prompt timing">
+<label><input type="radio" name="t" id="t-random" value="random" checked><span>Random</span></label>
+<label><input type="radio" name="t" id="t-fixed" value="fixed"><span>Evenly spaced</span></label>
+</div>
+<div class="ctl"><span id="n-l">5 prompts a day</span><div class="step"><button type="button" id="n-dn" aria-label="Fewer prompts a day">−</button><button type="button" id="n-up" aria-label="More prompts a day">+</button></div></div>
+<div class="ctl"><span id="d-l">For 14 days</span><div class="step"><button type="button" id="d-dn" aria-label="Fewer days">−</button><button type="button" id="d-up" aria-label="More days">+</button></div></div>
+<p class="total" id="total">70</p>
+<p class="soft" aria-live="polite" id="total-l">prompts per participant, at least 60 minutes apart</p>
+</div>
+<div>
+<ol class="days" id="days" aria-label="Example schedule by day"></ol>
+<div class="axis" aria-hidden="true"><b></b><div><span style="left:0">09:00</span><span style="left:33.33%">13:00</span><span style="left:66.67%">17:00</span><span style="left:100%">21:00</span></div></div>
+<p class="key">Example participant partway through a study. Solid marks have been sent, the red mark is open now, outlined marks are still to come.</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="how-h">
+<div class="head"><h2 id="how-h">From survey to first prompt</h2>
+<p>No server to run and no MetaForge account to create. Your study settings travel to participants inside a QR code.</p></div>
+<ol class="steps">
+<li><h3>Prepare your survey</h3><p class="soft">Add the app's data fields and an end redirect, or start from the <a href="MetaForge_ESM_sample.qsf" download>sample survey</a>.</p></li>
+<li><h3>Create the study</h3><p class="soft">In the app's researcher mode, paste the survey link and choose the schedule. The app flags settings that won't work.</p></li>
+<li><h3>Do a test run</h3><p class="soft">Take the survey as a test participant. The app tells you whether completion was recorded.</p></li>
+<li><h3>Share it</h3><p class="soft">Give participants a QR code, a join link, a text code or a one-page PDF handout.</p></li>
+</ol>
+<p class="btns" style="margin-top:28px"><a class="btn line" href="guide.html">Read the researcher guide <span aria-hidden="true">→</span></a></p>
+</section>
+
+<section aria-labelledby="feat-h">
+<div class="head"><h2 id="feat-h">Designs you can run</h2>
+<p>Every setting has a short explanation in the app.</p></div>
+<div class="feat">
+<img class="shot" src="img/schedule.webp" width="760" height="1398" loading="lazy" alt="Study settings in researcher mode: random timing, 5 prompts a day from 09:00 to 21:00, at least 60 minutes apart, for 14 days, each open 30 minutes, ending after 60 surveys.">
+<dl class="rows">
+<div><dt>Signal-contingent</dt><dd>Prompts at random times, with a minimum gap you choose.</dd></div>
+<div><dt>Interval-contingent</dt><dd>Prompts spread evenly through the day.</dd></div>
+<div><dt>Event-contingent</dt><dd>No prompts. Participants open the survey whenever the event you study happens.</dd></div>
+<div><dt>Daily diary</dt><dd>Several reminders, one survey: once it is done, the rest of that day's prompts are cancelled.</dd></div>
+<div><dt>Start day</dt><dd>Straight away, the next day, a day of the week or a set date.</dd></div>
+<div><dt>Response window</dt><dd>Each survey closes after the time you set, and the prompt counts as missed.</dd></div>
+<div><dt>Participant IDs</dt><dd>Made by the app, typed by the participant and checked against a pattern, or carried in a personal join link.</dd></div>
+<div><dt>Baseline survey</dt><dd>Optionally opens a survey straight after joining.</dd></div>
+<div><dt>Completion goal</dt><dd>Ends the study for a participant once they reach a set number of surveys.</dd></div>
+</dl>
+</div>
+</section>
+
+<section aria-labelledby="data-h">
+<div class="head"><h2 id="data-h">Where the data goes</h2>
+<p>For your ethics application. This describes studies you set up yourself in the app. Studies joined with a MetaForge enrollment code store responses on the MetaForge research server instead.</p></div>
+<div class="data">
+<div><h3>Your Qualtrics account</h3><ul><li>All survey responses</li><li>Participant ID, prompt number and study day</li><li>Scheduled time, opened time and latency</li><li>Time zone, platform and app version</li></ul></div>
+<div><h3>The participant's phone</h3><ul><li>Participant ID and schedule</li><li>A log of prompts, which they can choose to send you</li><li>Deleted when they leave the study or delete the app</li></ul></div>
+<div><h3>MetaForge</h3><ul><li>Nothing from these studies</li><li>The app adds no location, contacts or device identifiers to your data</li></ul></div>
+</div>
+<p class="soft" style="margin-top:20px;max-width:70ch">You are responsible for ethics approval, study-specific consent and your own survey's settings. <a href="guide.html#privacy-and-ethics-notes">Full privacy and ethics notes</a></p>
+</section>
+
+<section id="releases" aria-labelledby="rel-h">
+<div class="head"><h2 id="rel-h">New releases</h2><p>Update from the App Store to get the latest version. Join codes made in a newer version may ask participants to update.</p></div>
+<ol class="rows rel">
+<li><div><p class="v">2.0</p><p class="soft" style="margin-top:8px"><time datetime="2026-12-22">22 December 2026</time><br>iPhone</p><span class="tag">Latest</span></div>
+<ul>
+<li>Researcher mode: set up, test and share a study in the app.</li>
+<li>Works with surveys you host yourself in Qualtrics software.</li>
+<li>Join by QR code, link or text code, with optional participant IDs in the link.</li>
+<li>Study setups back up to your own iCloud.</li>
+<li>New look throughout, in light and dark.</li>
+</ul></li>
+<li><div><p class="v">1.0</p><p class="soft" style="margin-top:8px"><time datetime="2026-02-18">18 February 2026</time><br>iPhone</p></div>
+<ul><li>First release: enrollment codes, scheduled prompts, in-app surveys and progress tracking.</li></ul></li>
+<li><div><p class="v">Next</p><p class="soft" style="margin-top:8px">Android</p></div>
+<div><p>An Android version is on its way to Google Play. Until then, participants need an iPhone.</p></div></li>
+</ol>
+</section>
+
+<section aria-labelledby="help-h">
+<div class="head"><h2 id="help-h">Found a bug, or missing something?</h2>
+<div><p>Reports and requests go straight to the developer.</p>
+<div class="btns" style="margin-top:20px"><a class="btn" href="support.html?type=bug#report">Report a bug <span aria-hidden="true">→</span></a><a class="btn line" href="support.html?type=feature#report">Request a feature <span aria-hidden="true">→</span></a></div></div></div>
+<div class="cite"><h3>Citing the app</h3><p style="margin-top:6px">Double, K. (2026). <em>MetaForge Live</em> (Version 2.0) [Mobile app]. App Store. <span style="overflow-wrap:anywhere">https://apps.apple.com/us/app/metaforge-live/id6758686932</span></p></div>
+</section>
+</main>
+<footer><div class="wrap"><div>
+<nav aria-label="Footer">
+<a href="https://apps.apple.com/us/app/metaforge-live/id6758686932">App Store</a>
+<a href="guide.html">Researcher guide</a>
+<a href="support.html">Support</a>
+<a href="support.html#report">Report a bug</a>
+<a href="https://metaforge.live/privacy">Privacy policy</a>
+</nav>
+<div class="small soft">
+<p>MetaForge Live is an independent app by Kit Double. It is not affiliated with, endorsed by, sponsored by or authorised by Qualtrics.</p>
+<p>Qualtrics is the trademark or registered trademark of Qualtrics LLC or its affiliates. Apple, App Store, iCloud and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android and Google Play are trademarks of Google LLC. Other names belong to their owners and are used only to describe compatibility.</p>
+<p>© 2026 Kit Double. All rights reserved.</p>
+</div>
+</div></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),W=720,GAP=60;
+let n=5,d=14,mode='random',seed=[];
+const draw=k=>{for(;;){const t=[];for(let a=0;a<400&&t.length<k;a++){const m=Math.floor(Math.random()*W);if(t.every(x=>Math.abs(x-m)>=GAP))t.push(m)}if(t.length===k)return t.sort((a,b)=>a-b)}};
+const reseed=()=>{seed=Array.from({length:28},()=>draw(n))};
+const render=()=>{
+  const today=Math.ceil(d/3),open=Math.floor((n-1)/2);
+  $('days').innerHTML=Array.from({length:d},(_,i)=>{
+    const t=mode==='fixed'?Array.from({length:n},(_,j)=>(j+.5)*W/n):seed[i];
+    return `<li><span>Day ${i+1}</span><div>${t.map((m,j)=>{
+      const c=i+1<today||(i+1===today&&j<open)?'':i+1===today&&j===open?'now':'next';
+      return `<i class="${c}" style="left:${(m/W*100).toFixed(2)}%"></i>`}).join('')}</div></li>`}).join('');
+  $('n-l').textContent=n===1?'1 prompt a day':n+' prompts a day';
+  $('d-l').textContent=d===1?'For 1 day':`For ${d} days`;
+  $('total').textContent=n*d;
+  $('total-l').textContent=(n*d===1?'prompt':'prompts')+' per participant'+(n===1?'':mode==='fixed'?`, about ${Math.round(W/n)} minutes apart`:', at least 60 minutes apart');
+  $('n-dn').disabled=n<=1;$('n-up').disabled=n>=8;$('d-dn').disabled=d<=1;$('d-up').disabled=d>=28;
+};
+$('n-dn').onclick=()=>{n--;reseed();render()};$('n-up').onclick=()=>{n++;reseed();render()};
+$('d-dn').onclick=()=>{d--;render()};$('d-up').onclick=()=>{d++;render()};
+for(const r of document.getElementsByName('t'))r.onchange=()=>{mode=r.value;render()};
+if($('t-fixed').checked)mode='fixed';
+reseed();render();
+}
+</script>
+</body>
+</html>
